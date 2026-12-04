@@ -25,6 +25,15 @@
             <label>Password:</label><br>
             <input type="password" name="pass" placeholder="Enter password"
                    style="width: 100%; padding: 8px; margin: 8px 0;"><br><br>
+            <%
+            	String error = (String) session.getAttribute("error");
+            	if(error != null) {
+            		session.removeAttribute("error");
+            %>
+            <p style="color: red; text-align: center;"><%=error%></p>
+            <%
+            	}
+            %>
 
             <button type="submit"
                     style="width: 100%; padding: 10px; background-color: #007bff;

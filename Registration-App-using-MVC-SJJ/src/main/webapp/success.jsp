@@ -21,8 +21,8 @@
 	
 	        <p>Thank you for signing up!</p>
 	
-	        <a href="/Registration-App-using-MVC-SJJ" style="display: inline-block; padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
-	            Back to Signup
+	        <a href="login.jsp" style="display: inline-block; padding: 10px 20px; background-color: green; color: white; text-decoration: none; border-radius: 5px;">
+	            Log in
 	        </a>
 	
 	    </div>

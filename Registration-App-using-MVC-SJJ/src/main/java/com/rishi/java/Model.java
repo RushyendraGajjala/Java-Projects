@@ -72,13 +72,13 @@ public class Model {
 		return row;
 	}
 	
-	public boolean login(String mail, String pass) {
-		
+	public Object[] login(String mail, String pass) {
+		Object[] data = null;
 		try {
 			
 			conn = JdbcUtil.getConnection();
 			
-			String sql = "SELECT USERNAME FROM USER_REGISTRATION WHERE MAIL=? AND PASSWORD = ?";
+			String sql = "SELECT USERNAME, CITY, MAIL FROM USER_REGISTRATION WHERE MAIL=? AND PASSWORD = ?";
 			stmt = conn.prepareStatement(sql);
 			
 			stmt.setString(1, mail);
@@ -86,6 +86,13 @@ public class Model {
 			
 			rs = stmt.executeQuery();
 			
+			if(rs.next()) {
+				data = new Object[3];
+				
+				data[0] = rs.getString(1);
+				data[1] = rs.getString(2);
+				data[2] = rs.getString(3);
+			}
 			
 			
 		} catch (SQLException e) {
@@ -98,7 +105,7 @@ public class Model {
 			}
 		}
 		
-		return (rs != null);
+		return data;
 	}
 	
 	@Override

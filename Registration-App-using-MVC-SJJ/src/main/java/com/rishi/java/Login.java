@@ -5,7 +5,10 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
+import java.sql.ResultSet;
 
 @WebServlet("/Login")
 public class Login extends HttpServlet {
@@ -19,10 +22,30 @@ public class Login extends HttpServlet {
 		model.setMail(mail);
 		model.setPass(pass);
 		
-		boolean verify = model.login(mail, pass);
-		
-		if(verify) {
+		try {
+
+			Object[] data = model.login(mail, pass);
 			
+			if(data != null) {
+				String username = (String) data[0];
+				String ucity = (String) data[1];
+				String umail = (String) data[2]; 
+				
+				HttpSession session = req.getSession();
+				session.setAttribute("uname", username);
+				session.setAttribute("mail", umail);
+				session.setAttribute("city", ucity);
+				
+				res.sendRedirect("/Registration-App-using-MVC-SJJ/Home.jsp");
+			} else {
+				
+				HttpSession session = req.getSession();
+				session.setAttribute("error", "Invalid Username or Password");
+				res.sendRedirect("/Registration-App-using-MVC-SJJ/login.jsp");
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
 		}
 		
 	}

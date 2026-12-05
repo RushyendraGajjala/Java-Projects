@@ -14,7 +14,7 @@
 		<%
 			String name = (String) session.getAttribute("uname");
 		%>
-        <p>Sorry <%=name%>, we couldn't register your details.</p>
+        <p>Sorry <%=name%>, we could not register your details.</p>
         <p>Please try again.</p>
 
         <a href="Signup.html" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">

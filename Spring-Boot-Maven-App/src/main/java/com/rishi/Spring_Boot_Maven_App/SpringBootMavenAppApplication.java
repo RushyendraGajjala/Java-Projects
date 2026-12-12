@@ -9,5 +9,5 @@ public class SpringBootMavenAppApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(SpringBootMavenAppApplication.class, args);
 	}
-
+	
 }
